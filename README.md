@@ -1,5 +1,15 @@
 # Direct Download Assets
 
-- cheat.dll: https://raw.githubusercontent.com/am5245818-ai/direct-download/main/cheat.dll (SHA-256: 9ea9f68f0dfae19e9654da482bfabb0570b3b20f4359a602a90e51f44a22ed5e)
-- SilentLoader.exe: https://raw.githubusercontent.com/am5245818-ai/direct-download/main/SilentLoader.exe (SHA-256: 4a2dde678c11836ca7ea613e32db5bd5106f925b50f724691336f5f21c8abcd4)
+FF MAX OB56 (2.136.1) build.
 
+- cheat.dll: https://raw.githubusercontent.com/am5245818-ai/direct-download/main/cheat.dll
+  - Size: 29,777,408 bytes
+  - SHA-256: 5FEEA19C4654BB64AA414CD4131313B8CEC03A1F78C6B98D49498385A00B5EE2
+- SilentLoader.exe: https://raw.githubusercontent.com/am5245818-ai/direct-download/main/SilentLoader.exe
+  - Size: 30,184,448 bytes
+  - SHA-256: D07B4E522B1F470C2EB1B7E165E0FEF2980FA65A8ED7823175D1A7A050D3D37B
+  - Loader v1.1, DLL embedded inside EXE.
+
+One-click:
+- Loader (recommended): https://raw.githubusercontent.com/am5245818-ai/direct-download/main/SilentLoader.exe
+- DLL only: https://raw.githubusercontent.com/am5245818-ai/direct-download/main/cheat.dll
