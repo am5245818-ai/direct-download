@@ -7,7 +7,7 @@ FF Normal Global OB56 V7A + FF MAX OB56 (2.136.1) build. Latest: UI cleanup (Rag
   - SHA-256: 422D6A6575361D9ABE23D68F10942F32B7A4AED5F139CB4A019514FFFC761A75
 - SilentLoader.exe: https://raw.githubusercontent.com/am5245818-ai/direct-download/main/SilentLoader.exe
   - Size: 30188544 bytes
-  - SHA-256: D30A6BB15A0F6439A5FA9AD1B868549A2EF699B23B3DF534143B79B585D74D31
+  - SHA-256: E76D77100A9A1AF1E458D11497AA22F6BA40F82C4FD668ADBCA173C096D6E60A
   - Loader v1.2, DLL embedded inside EXE.
 - update.json (auto-update manifest): https://raw.githubusercontent.com/am5245818-ai/direct-download/main/update.json
 
