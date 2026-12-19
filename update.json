@@ -1,7 +1,7 @@
 {
-  "latestVersion": "1.5",
+  "latestVersion": "1.6",
   "downloadUrl": "https://raw.githubusercontent.com/am5245818-ai/direct-download/main/cheat.dll",
-  "sha256": "a3507521d2fab35027eb041fc032de56e9736aad47ad2d997b930942966692f0",
+  "sha256": "9ba314dc34127cd3f6bcb69471f01f8be304258bdf9bfdb9de86e8c7854fd151",
   "mandatory": false,
-  "releaseNotes": "Rage V2 (BRR AimbotRage port) in Aimbot Mode; Global Safe follows Headshot Rate per shot; FF MAX V7A TP Mark offsets (BigMap 0x25C, MiniMap 0x218); Silent Aim pacing/lag fixes."
+  "releaseNotes": "Quick Switch for FF Global (TH normal) V7A + FF MAX V7A: get_InSwapWeaponCD patched to return false, switch timers + SwapWeaponCD set to 0.001s, BuffWeaponMoveSpeedScale set to 5.0; toggle + sliders in Exploits."
 }
