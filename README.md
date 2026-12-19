@@ -1,17 +1,17 @@
 # Direct Download Assets
 
-FF Normal Global OB56 V7A + FF MAX OB56 (2.136.1) build. Latest: Quick Switch for FF Global (TH normal) V7A + FF MAX V7A (return-false code patch, shortened swap timers/cooldown, weapon move speed scale); includes Rage V2 (BRR AimbotRage port), Global Safe per-shot rate, FF MAX V7A TP Mark offsets + Silent Aim pacing/lag fixes.
+FF Normal Global OB56 V7A + FF MAX OB56 (2.136.1) build. Latest: Rage V2 removed (Aimbot Mode is now Rage + Visible v2); includes Quick Switch for FF Global (TH normal) V7A + FF MAX V7A, Global Safe per-shot rate, FF MAX V7A TP Mark offsets + Silent Aim pacing/lag fixes.
 
 - cheat.dll: https://raw.githubusercontent.com/am5245818-ai/direct-download/main/cheat.dll
-  - Size: 29760512 bytes
-  - SHA-256: 9BA314DC34127CD3F6BCB69471F01F8BE304258BDF9BFDB9DE86E8C7854FD151
+  - Size: 29755904 bytes
+  - SHA-256: DA0E6031B39016BE2C3C57E03F660F9CE48A31BAC3965FF4972AC20D72B131E6
 - SilentLoader.exe: https://raw.githubusercontent.com/am5245818-ai/direct-download/main/SilentLoader.exe
-  - Size: 30166528 bytes
-  - SHA-256: 04430865640F43556687290899F90BBD287E6E39DDD2076AD33368D38B51273E
+  - Size: 30161920 bytes
+  - SHA-256: 7C0160AE35EFD22E813DFB851D26EFACE2CFDD98EB2EE3C557A5499EFC7F7774
   - Loader v1.2, DLL embedded inside EXE.
 - update.json (auto-update manifest): https://raw.githubusercontent.com/am5245818-ai/direct-download/main/update.json
 
-Aimbot modes (UI): Rage (internal Visible lock), Visible v2, Rage V2 (BRR AimbotRage port).
+Aimbot modes (UI): Rage (internal Visible lock), Visible v2.
 
 Quick Switch (Exploits, Global + MAX V7A): patches get_InSwapWeaponCD to return false, shortens switch timers + SwapWeaponCD (default 0.001s), and raises BuffWeaponMoveSpeedScale (default 5.0). Toggle + sliders in the Exploits panel.
 
