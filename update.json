@@ -1,7 +1,7 @@
 {
-  "latestVersion": "1.9",
+  "latestVersion": "1.8",
   "downloadUrl": "https://raw.githubusercontent.com/am5245818-ai/direct-download/main/cheat.dll",
-  "sha256": "10b63f28065cae1da40be4aadb77ae18dfb8ff3c4fb5f8866155f60a384cae2f",
+  "sha256": "bbf83f0f9a2f330e336ee44bee68e20de83131897d00bc3b705459f86119fcef",
   "mandatory": false,
-  "releaseNotes": "New Exploits: Enemy Pull 360 (replaces old Enemy Pull), Magnet Enemy, Magnet Lite, Freeze Enemy and Ghost Lag (WinDivert runtime embedded in SilentLoader). Keeps Rage + Visible v2 aimbot modes, Quick Switch for FF Global (TH normal) V7A + FF MAX V7A, Global Safe per-shot rate, TP Mark offsets and Silent Aim pacing. Existing configs remain compatible."
+  "releaseNotes": "Global Safe fix: reads the guest weapon and fire-component pointers as 32-bit (previously 64-bit), so per-shot fire-tick detection and fire-interval fallback use the real weapon. Includes Rage + Visible v2 aimbot modes and Quick Switch for FF Global (TH normal) V7A + FF MAX V7A."
 }
