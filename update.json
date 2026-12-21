@@ -1,7 +1,7 @@
 {
-  "latestVersion": "1.8.1",
+  "latestVersion": "1.8.2",
   "downloadUrl": "https://raw.githubusercontent.com/am5245818-ai/direct-download/main/cheat.dll",
-  "sha256": "2027ede6cd3ef487477593ac19591c1b5458bd8a72e0f5e21801464c729bec9f",
+  "sha256": "84261ca0a474f7aa231ccedeffcefd9bf1d09e8b84263619c68744451083aa42",
   "mandatory": false,
-  "releaseNotes": "Silent Aim hit-rate fix: live 8 ms bone/chest refresh, visible-enemy preference, sticky target lock, velocity lead in Global Safe, chest body aim, double bullet-delta write, LMB \"pre-fire\" aim, high-resolution 1 ms pacing, and fire-tick shot pattern. Includes Global Safe 32-bit weapon fix, Rage + Visible v2 aimbot modes and Quick Switch for FF Global (TH normal) V7A + FF MAX V7A."
+  "releaseNotes": "Adds Silent Aim V2 (separate toggle: Head / Body / Both with Body-Head Ratio, 58% root-to-head body point, live bones + lead + double write) and a new FF MAX Global offset profile (InitBase 0xA27CC8C, package com.dts.freefiremax, selectable manually as \"FF MAX Global\" in the version menu / [MAXGlobal] overrides section). Keeps v1.8 behavior and existing configs compatible."
 }
