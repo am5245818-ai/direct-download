@@ -1,0 +1,7 @@
+{
+  "latestVersion": "1.0.0",
+  "downloadUrl": "https://raw.githubusercontent.com/am5245818-ai/direct-download/main/arena-sdk/ArenaAuthDemo.exe",
+  "sha256": "996b6136449bb04adb8e5aabe4e9eb7d3d32b5d91bc7539d9b446f17df957045",
+  "mandatory": false,
+  "releaseNotes": "Initial release: ArenaAuth native client demo with automatic self-update (SHA-256 verified) and Discord Rich Presence (App ID 1510250554482364466)."
+}
