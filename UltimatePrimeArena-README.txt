@@ -1,5 +1,5 @@
 ULTIMATE PRIME ARENA - ARENA AUTH CLIENT
-Build 1.8 (Arena Proxy integrated, single-button connect/disconnect; rootless certificate install with Android trust-store filename)
+Build 1.8 (ADB bypass via the pinned OfflineBypassSDK core; single CONNECT / DISCONNECT)
 ========================================
 
 Requirements
@@ -9,14 +9,13 @@ Requirements
 - Internet connection
 - BlueStacks 5 (Nxt) or MSI App Player running with ADB enabled
   (BlueStacks Settings -> Advanced -> Enable Android Debug Bridge).
-  The Root access toggle is NOT required: the loader uses BlueStacks'
-  built-in root helper (/system/xbin/bstk/su) to install the certificate,
-  so no manual rooting or root setting change is needed.
+  The Root access toggle is NOT required: the bypass core uses BlueStacks'
+  built-in root helper (/system/xbin/bstk/su) internally.
 
 Quick start
 -----------
 1. Run the loader (UltimatePrimeArena.exe).
-2. ArenaAuth initializes automatically ("Arena Auth online · v1.0").
+2. ArenaAuth initializes automatically ("Arena Auth online - v1.0").
 3. Sign in on the ACCESS screen:
    - LICENSE KEY tab: enter your ArenaAuth license key and press OPEN BYPASS.
    - ACCOUNT tab: enter your ArenaAuth username and password and press OPEN BYPASS.
@@ -24,51 +23,39 @@ Quick start
 5. Press CONNECT (one button, everything is automatic):
    - The live ArenaAuth session is revalidated and a one-time session lease
      is issued for this CONNECT attempt.
-   - The loader loads Arena Proxy, generates/loads its local certificate
-     authority and starts the Arena Proxy TLS listener on the configured port
-     (default 8080).
-   - The certificate is checked on the emulator. If it is missing, the loader
-     installs it automatically: the certificate is pushed under Android's
-     trust-store name (MD5 subject hash <hash>.0) and bind-mounted into
-     /system/etc/security/cacerts via BlueStacks' built-in root helper
-     (device work folder /data/local/tmp/arena_encryptx). The BlueStacks
-     "Root access" toggle is not required.
-   - The Android global proxy is set to 10.0.2.2:8080 and the selected game is
-     force-stopped and relaunched through ADB so the bypass applies on the
-     fresh game process.
-   - The in-game login screen appears once: tap LOG IN to enter the lobby.
-   - ArenaAuth is the only login shown to the user. The engine's panel login
-     and its UI are never shown; its built-in panel identity is applied
-     internally by the loader.
-   - Any error message is shown in the status area with its detail.
+   - Payload hashes are verified, then OfflineBypassSDK.dll is loaded from
+     payload\ next to the loader.
+   - The emulator ADB link is verified (127.0.0.1:5555, with emulator-5554
+     fallback). The Android global proxy is kept cleared (:0).
+   - Offline_Login + Offline_StartAll start the bypass engine. The engine
+     runs its own private network bridge and handles the certificate /
+     injection pipeline inside the SDK; the loader does not show any second
+     login panel.
+   - Keep the emulator open while playing. Any error message is shown in the
+     status area with its detail.
 6. Press DISCONNECT (one button):
-   - Stops the Arena Proxy listener, clears the Android global proxy, unmounts
-     the certificate from /system/etc/security/cacerts and deletes the device
-     work folder.
-   - A new CONNECT installs the certificate again automatically.
+   - Offline_StopAll stops the bridge/injection pipeline.
+   - The Android global proxy is cleared again (:0).
+   - A new CONNECT starts the engine again.
 
 Notes
 -----
-- Keep the emulator open while playing.
-- The original "EncryptX Bypass.exe" is not launched; only the pinned helper
-  DLL is loaded in-process by the loader.
-- Free Fire restart is confirmed by a new PID; if automatic launch fails, open
-  the game manually while the loader shows CONNECTED.
-- If the loader is closed while connected, the proxy is stopped and the
-  Android proxy is cleared; press DISCONNECT after the next login to remove
-  the certificate or simply CONNECT again.
+- ArenaAuth is the only login shown to the user; the vendor key used by the
+  core is internal to the loader.
+- No EncryptX proxy and no TX999 / libso payload are used or shipped.
+- No extra feature switches are exposed; only the ADB bypass is started.
+- If the loader is closed while connected, the engine is stopped before exit.
 
 Payload resources
 -----------------
-- Arena Proxy engine (EncryptX helper DLL):
-  - payload\encryptx\encryptx_engine.dll (SHA-256 pinned)
-  - Exports used: SetPanelUser, SetPanelPass, EnsureCaGenerated,
-    GetAndroidCertHash, StartTlsProxy, GetProxyPort, StopTlsProxy
-- Fallback SDK core (staged):
-  - payload\OfflineBypassSDK.dll (SHA-256 pinned)
-  - payload\uidbypass\libcrypto-3-x64.dll (SHA-256 pinned)
-  - payload\uidbypass\libssl-3-x64.dll (SHA-256 pinned)
-  - payload\uidbypass\VMProtectSDK64.dll (SHA-256 pinned)
+- payload\OfflineBypassSDK.dll (19,627,008 bytes)
+  SHA-256: FBAA2C038DCABA4ECC55BB90BA29D97217B507BA3CC8AED7BC9C130888658F11
+- payload\uidbypass\libcrypto-3-x64.dll
+  SHA-256: B2F7CE6DB47A2018F05E9658BCDDDDE35FCB21DA53D514E876FB9350D7AF2318
+- payload\uidbypass\libssl-3-x64.dll
+  SHA-256: 75EB600E411CD16CEAAACE7D80859DB64AD51B10F520441A75AB748F9F0BC06D
+- payload\uidbypass\VMProtectSDK64.dll
+  SHA-256: AF82C309ACE1CE81C23AA190C65F4EAA4E2E668E227175E66B0637B56F546796
 
 ArenaAuth
 ---------
@@ -112,21 +99,17 @@ Troubleshooting
 - "Arena Auth unreachable": the auth server is down or blocked; check the
   connection and press RETRY.
 - "Emulator ADB not reachable": start BlueStacks / MSI App Player, enable ADB
-  on 127.0.0.1:5555, wait until the home screen is ready, then retry.
-- "Root access is not available in BlueStacks": this build uses BlueStacks'
-  built-in root helper (bstk/su), so the Root access toggle is normally not
-  needed. If the error still appears, use a BlueStacks 5 Nxt Pie64 instance;
-  on very old/custom images enable Root access in the BlueStacks instance
-  settings, fully restart the emulator, then press CONNECT again.
-- "Arena Proxy could not start on port 8080": another process is using the
-  port; close it or change "proxyPort" in config.json.
+  on 127.0.0.1:5555, wait until the home screen is ready, then press CONNECT.
+- "Offline license check failed: System is currently under maintenance for
+  new Update. Please try again later.": the vendor bypass backend is updating.
+  Wait a few minutes and press CONNECT again.
+- "Bypass core payload integrity check failed" / "Bypass dependency integrity
+  check failed": Windows Defender (or another antivirus) may quarantine the
+  payload DLLs. Add an exclusion for the loader folder and for
+  %ProgramData%\UltimatePrimeArena, restore the files, then run the loader
+  again.
 - "Arena Auth session could not be verified" or "session expired": press
   CONNECT again (each CONNECT needs a fresh heartbeat; a lease is one-time).
-- "Arena Proxy engine payload is missing" / "integrity check failed": Windows
-  Defender (or another antivirus) may quarantine
-  payload\encryptx\encryptx_engine.dll as a false positive. Add an exclusion
-  for the loader folder and for %ProgramData%\UltimatePrimeArena, restore the
-  file from Defender's protection history, then run the loader again.
 
 Build
 -----
